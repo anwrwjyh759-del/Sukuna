@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE LAST WIZARD OF THE CENTURY - ساحر القرن الأخير</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #030712 0%, #0f172a 50%, #020617 100%);
+      --card-bg: rgba(15, 23, 42, 0.9);
+      --card-border: #b45309;
+      --gold-neon: #fbbf24;
+      --gold-bright: #f59e0b;
+      --crimson-neon: #e11d48;
+      --green-neon: #10b981;
+      --cyan-neon: #00f0ff;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      user-select: none;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* Header & Titles */
+    header {
+      text-align: center;
+      padding: 10px 0;
+      position: relative;
+    }
+
+    .eng-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--gold-neon);
+      text-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+      margin-bottom: 2px;
+    }
+
+    .sub-title {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Developer Secret Button */
+    .dev-btn {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: rgba(225, 29, 72, 0.15);
+      border: 1px solid rgba(225, 29, 72, 0.4);
+      color: var(--crimson-neon);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+    .dev-btn:hover {
+      background: var(--crimson-neon);
+      color: #fff;
+    }
+
+    /* Glass Card */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(251, 191, 36, 0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Login Screen */
+    .welcome-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 15px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 2px solid var(--gold-neon);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+      text-align: right;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: var(--gold-neon);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 15px;
+      background: rgba(3, 7, 18, 0.8);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--gold-neon);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(90deg, #d97706, #b45309);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(217, 119, 6, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .btn-submit:active {
+      transform: scale(0.98);
+    }
+
+    /* Top Game Bar: Imperial Eggs Lives & Timer */
+    .game-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(3, 7, 18, 0.7);
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    /* Imperial Eggs Container (5 Lives) */
+    .eggs-lives-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .imperial-egg {
+      font-size: 1.4rem;
+      transition: all 0.4s ease;
+      filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.6));
+    }
+
+    .imperial-egg.broken {
+      filter: grayscale(1) opacity(0.3);
+      transform: scale(0.8) rotate(-15deg);
+    }
+
+    /* Timer Ring */
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold-neon);
+    }
+
+    .timer-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-neon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+    }
+
+    /* Question Box */
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      text-align: right;
+    }
+
+    .kaito-alert {
+      font-size: 0.75rem;
+      color: var(--gold-bright);
+      text-align: center;
+      margin-bottom: 10px;
+      animation: pulseAlert 1s infinite alternate;
+    }
+
+    @keyframes pulseAlert {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      padding: 12px 15px;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: right;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .option-btn:hover {
+      border-color: var(--gold-neon);
+      background: rgba(251, 191, 36, 0.1);
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.25) !important;
+      border-color: var(--green-neon) !important;
+      color: var(--green-neon) !important;
+    }
+
+    .option-btn.wrong {
+      background: rgba(225, 29, 72, 0.25) !important;
+      border-color: var(--crimson-neon) !important;
+      color: var(--crimson-neon) !important;
+    }
+
+    .badge-icon {
+      font-size: 1.1rem;
+    }
+
+    /* Fullscreen Illusion Overlay */
+    #illusionOverlay {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.1s ease;
+    }
+
+    #illusionOverlay.active {
+      opacity: 1;
+      animation: screenShake 0.4s ease-in-out;
+    }
+
+    .illusion-core {
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, #fff 0%, #fbbf24 30%, #e11d48 70%, transparent 100%);
+      border-radius: 50%;
+      box-shadow: 0 0 100px #e11d48, 0 0 180px #fbbf24;
+      transform: scale(0);
+      animation: explodeAnim 0.6s ease-out forwards;
+    }
+
+    @keyframes explodeAnim {
+      0% { transform: scale(0.1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.9; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    @keyframes screenShake {
+      0% { transform: translate(0, 0); }
+      20% { transform: translate(-15px, 15px); }
+      40% { transform: translate(15px, -15px); }
+      60% { transform: translate(-10px, -10px); }
+      80% { transform: translate(10px, 10px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    /* Result Screen & Next Banner */
+    .result-card {
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .result-icon {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+    }
+
+    .result-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .result-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    /* Next Quiz Fancy Banner */
+    .next-quiz-box {
+      margin-top: 25px;
+      padding: 15px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(0, 240, 255, 0.08) 100%);
+      border: 1px dashed var(--gold-neon);
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.15);
+      animation: pulseGlow 2s infinite alternate;
+    }
+
+    .next-quiz-tag {
+      font-size: 0.8rem;
+      color: var(--gold-bright);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .next-quiz-title-eng {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--cyan-neon);
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+      letter-spacing: 2px;
+    }
+
+    .next-quiz-title-ar {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 10px rgba(251, 191, 36, 0.1); }
+      100% { box-shadow: 0 0 25px rgba(0, 240, 255, 0.3); }
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 10px 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    footer span {
+      color: var(--gold-neon);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Illusion Overlay -->
+  <div id="illusionOverlay">
+    <div class="illusion-core"></div>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <button class="dev-btn" id="devExitBtn" title="خروج المطور الخفي">⚙️ المطور</button>
+      <div class="eng-title">THE LAST WIZARD OF THE CENTURY</div>
+      <div class="sub-title">مسابقة ساحر القرن الأخير (عائلة رومانوف)</div>
+    </header>
+
+    <!-- 1. LOGIN SCREEN -->
+    <div id="loginScreen" class="card">
+      <div class="welcome-icon">👑</div>
+      <h2 style="text-align: center; margin-bottom: 15px; font-size: 1.3rem; color: #fff;">تسجيل المتسابق للعرش</h2>
+      
+      <div class="form-group">
+        <label for="fullName">الاسم الثلاثي للمتسابق:</label>
+        <input type="text" id="fullName" placeholder="أدخل اسمك الثلاثي هنا..." autocomplete="off">
+      </div>
+
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 15px; text-align: right;">
+        ⚠️ انتبه: لديك 5 بيضات إمبراطورية (محاولات). .
+      </p>
+
+      <button class="btn-submit" id="startBtn">بدء كشف السر 🎩✨</button>
+    </div>
+
+    <!-- 2. GAME SCREEN -->
+    <div id="gameScreen" class="card hidden">
+      <!-- Status Bar -->
+      <div class="game-status-bar">
+        <!-- 5 Imperial Eggs Lives -->
+        <div class="eggs-lives-container" id="livesContainer">
+          <span class="imperial-egg" id="egg1">🥚</span>
+          <span class="imperial-egg" id="egg2">🥚</span>
+          <span class="imperial-egg" id="egg3">🥚</span>
+          <span class="imperial-egg" id="egg4">🥚</span>
+          <span class="imperial-egg" id="egg5">🥚</span>
+        </div>
+
+        <!-- Timer -->
+        <div class="timer-box">
+          <span>ثانية</span>
+          <div class="timer-circle" id="timerDisplay">14</div>
+        </div>
+      </div>
+
+      <!-- Question Content -->
+      <div style="margin-top: 15px;">
+        <div class="question-header">
+          <span id="playerNameDisplay">المتسابق: ...</span>
+          <span id="questionProgress">السؤال 1 من 25</span>
+        </div>
+
+        <div class="kaito-alert">🎩 !</div>
+        <div class="question-text" id="questionText">...</div>
+
+        <div class="options-grid" id="optionsContainer">
+          <!-- Dynamic Options -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. RESULT SCREEN -->
+    <div id="resultScreen" class="card hidden result-card">
+      <div class="result-icon" id="resultIcon">🏆</div>
+      <div class="result-title" id="resultTitle">اكتشفت سر البيضة!</div>
+      <div class="result-desc" id="resultDesc">لقد نجحت في اجتياز كافة أسئلة عائلة رومانوف وخدع الساحر ببراعة.</div>
+      <div style="font-size: 0.85rem; color: var(--gold-neon);" id="finalUserTag"></div>
+
+      <!-- Fancy Next Quiz Teaser Banner -->
+      <div class="next-quiz-box">
+        <div class="next-quiz-tag">🔍 المسابقة القادمة:</div>
+        <div class="next-quiz-title-eng">THE ONLY WITNESS</div>
+        <div class="next-quiz-title-ar">المسابقة القادمة: الشاهدة الوحيدة 👁️✨</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>جميع الحقوق محفوظة &copy; <span id="devSignature">Anwar Wagih</span></p>
+  </footer>
+
+  <script>
+    // 25 Comprehensive Questions on Romanov Family & Fabergé Eggs
+    const questions = [
+      {
+        q: "ما هو اسم آخر قياصرة روسيا من عائلة رومانوف؟",
+        options: [
+          { text: "القيصر نيكولاس الثاني", correct: true },
+          { text: "القيصر بطرس الأكبر", correct: false },
+          { text: "القيصر ألكسندر الثالث", correct: false },
+          { text: "القيصر إيفان الرهيب", correct: false }
+        ]
+      },
+      {
+        q: "في أي عام انتهى حكم عائلة رومانوف وسقطت الإمبراطورية الروسية نهائياً؟",
+        options: [
+          { text: "1918", correct: true },
+          { text: "1905", correct: false },
+          { text: "1924", correct: false },
+          { text: "1914", correct: false }
+        ]
+      },
+      {
+        q: "من هو الصائغ الشهير الذي صمم وصنع البيض الإمبراطوري لعائلة رومانوف؟",
+        options: [
+          { text: "بيتر كارل فابرجي", correct: true },
+          { text: "جيوفاني لورينزو", correct: false },
+          { text: "هانس ميملينغ", correct: false },
+          { text: "أنطوان لويس", correct: false }
+        ]
+      },
+      {
+        q: "ماذا كانت تُسمى تحف 'فابرجي' المصنوعة خصيصاً لاحتفالات القيصر؟",
+        options: [
+          { text: "البيض الإمبراطوري", correct: true },
+          { text: "جواهر الكرملين", correct: false },
+          { text: "تيجان القياصرة", correct: false },
+          { text: "ألماس رومانوف", correct: false }
+        ]
+      },
+      {
+        q: "ما اسم زوجة القيصر نيكولاس الثاني الأخيرة وأصلها ألماني؟",
+        options: [
+          { text: "الإمبراطورة ألكسندرا", correct: true },
+          { text: "الملكة فكتوريا", correct: false },
+          { text: "الأميرة ديانا", correct: false },
+          { text: "كاثرين الكبرى", correct: false }
+        ]
+      },
+      {
+        q: "كم عدد أبناء القيصر نيكولاس الثاني الذين أعدموا معه؟",
+        options: [
+          { text: "5 أبناء", correct: true },
+          { text: "3 أبناء", correct: false },
+          { text: "7 أبناء", correct: false },
+          { text: "ابن واحد فقط", correct: false }
+        ]
+      },
+      {
+        q: "ما اسم الدوقة الكبرى الصغرى وابنة القيصر التي أحيطت حولها شائعات بالنجاة؟",
+        options: [
+          { text: "أناستاسيا", correct: true },
+          { text: "تاتيانا", correct: false },
+          { text: "أولغا", correct: false },
+          { text: "ماريا", correct: false }
+        ]
+      },
+      {
+        q: "ما هي المدينة الروسية التي شهدت إعدام عائلة رومانوف بالكامل عام 1918؟",
+        options: [
+          { text: "يكاترينبرغ", correct: true },
+          { text: "موسكو", correct: false },
+          { text: "سانت بطرسبرغ", correct: false },
+          { text: "سيبيريا", correct: false }
+        ]
+      },
+      {
+        q: "ما هو الحزب السياسي الذي أطاح بعائلة رومانوف وقاد الثورة الروسية؟",
+        options: [
+          { text: "البلاشفة", correct: true },
+          { text: "البرجوازيون", correct: false },
+          { text: "الملكيون الدستوريون", correct: false },
+          { text: "الحزب اللبرالي", correct: false }
+        ]
+      },
+      {
+        q: "ما هو المعدن الأساسي الغالب في صنع الهيكل الخارجي للبيض الإمبراطوري؟",
+        options: [
+          { text: "الذهب الخالص", correct: true },
+          { text: "الفضة الخالصة", correct: false },
+          { text: "البلاتين الخام", correct: false },
+          { text: "النحاس الأصفر", correct: false }
+        ]
+      },
+      {
+        q: "من هو أول قياصرة عائلة رومانوف الذي تولى حكم روسيا عام 1613؟",
+        options: [
+          { text: "ميخائيل رومانوف", correct: true },
+          { text: "ألكسندر الأول", correct: false },
+          { text: "نيكولاس الأول", correct: false },
+          { text: "باول الأول", correct: false }
+        ]
+      },
+      {
+        q: "ما هو اللقب التاريخي المأخوذ من كلمة 'قيصر' والخاص بحكام روسيا؟",
+        options: [
+          { text: "تشار (Tsar)", correct: true },
+          { text: "سلطان", correct: false },
+          { text: "إمبراطور عظمى", correct: false },
+          { text: "ملك الملوك", correct: false }
+        ]
+      },
+      {
+        q: "ما هو الاسم الذي أُطلق على القاتل القناص الغامض في فيلم ساحر القرن الأخير؟",
+        options: [
+          { text: "سكوربيون (العقرب)", correct: true },
+          { text: "الفهد الأسود", correct: false },
+          { text: "الظل الخفي", correct: false },
+          { text: "الصقر الطائر", correct: false }
+        ]
+      },
+      {
+        q: "ما هو اللقب الشهير للساحر العالمي الذي ينافس كونان في الفيلم وسرق البيضة الأولى؟",
+        options: [
+          { text: "كايتو كيد", correct: true },
+          { text: "أرسين لوبين", correct: false },
+          { text: "توكو موري", correct: false },
+          { text: "جين الأسود", correct: false }
+        ]
+      },
+      {
+        q: "في أي مدينة كبرى جرت أحداث معرض البيضة الإمبراطورية في بداية الفيلم؟",
+        options: [
+          { text: "طوكيو", correct: true },
+          { text: "باريس", correct: false },
+          { text: "لندن", correct: false },
+          { text: "برلين", correct: false }
+        ]
+      },
+      {
+        q: "ما اسم القلعة الغامضة التي شهدت أحداث نهاية الفيلم داخل الغابات؟",
+        options: [
+          { text: "قلعة الذكريات (Memory Castle)", correct: true },
+          { text: "قلعة الأشباح", correct: false },
+          { text: "قلعة الثلج", correct: false },
+          { text: "قلعة دراكولا", correct: false }
+        ]
+      },
+      {
+        q: "كم عدد بيض فابرجي الإمبراطوري الحقيقي الذي صُنِع لعائلة رومانوف تقريباً؟",
+        options: [
+          { text: "50 بيضة", correct: true },
+          { text: "10 بيضات", correct: false },
+          { text: "100 بيضة", correct: false },
+          { text: "5 بيضات فقط", correct: false }
+        ]
+      },
+      {
+        q: "ما هي الديانة الرسمية للإمبراطورية الروسية في عهد عائلة رومانوف؟",
+        options: [
+          { text: "المسيحية الأرثوذكسية", correct: true },
+          { text: "المسيحية الكاثوليكية", correct: false },
+          { text: "البروتستانتية", correct: false },
+          { text: "الديانة الروسية القديمة", correct: false }
+        ]
+      },
+      {
+        q: "ما هو اسم القصر الشتوي الشهير لعائلة رومانوف في سانت بطرسبرغ؟",
+        options: [
+          { text: "قصر الشتاء (الإرميتاج)", correct: true },
+          { text: "قصر الكرملين", correct: false },
+          { text: "قصر فرساي", correct: false },
+          { text: "قصر البوته", correct: false }
+        ]
+      },
+      {
+        q: "من هو الراهب الغامض الذي كان له نفوذ قوي ومثير للجدل ببلاط رومانوف؟",
+        options: [
+          { text: "غريغوري راسبوتين", correct: true },
+          { text: "تولستوي", correct: false },
+          { text: "نيقولاي غوغول", correct: false },
+          { text: "أنطون تشيخوف", correct: false }
+        ]
+      },
+      {
+        q: "ما هو اسم العاصمة الإمبراطورية التي أنشأها بطرس الأكبر وحكم منها رومانوف؟",
+        options: [
+          { text: "سانت بطرسبرغ", correct: true },
+          { text: "كييف", correct: false },
+          { text: "أوديسا", correct: false },
+          { text: "نوفوسيبيرسك", correct: false }
+        ]
+      },
+      {
+        q: "ماذا كان يوجد بداخل البيضة الإمبراطورية الثانية عند انعكاس ضوء القمر عليها؟",
+        options: [
+          { text: "مجسم مصغر لقلعة العائلة", correct: true },
+          { text: "تاج مرصع بالألماس", correct: false },
+          { text: "خريطة كنز سري", correct: false },
+          { text: "صورة عائلية مرسومة", correct: false }
+        ]
+      },
+      {
+        q: "ما هو الحجر الثمين الذي كان يزين قمة البيض الإمبراطوري غالباً؟",
+        options: [
+          { text: "الألماس والياقوت", correct: true },
+          { text: "الفيروز العادي", correct: false },
+          { text: "المرجان البحري", correct: false },
+          { text: "العقيق الأسود", correct: false }
+        ]
+      },
+      {
+        q: "ما هو الاسم الروسي التاريخي لعيد الفصح الذي كان يُقدم فيه البيض الإمبراطوري؟",
+        options: [
+          { text: "باسخا (Pascha)", correct: true },
+          { text: "كريسماس", correct: false },
+          { text: "هالوين", correct: false },
+          { text: "مانيستو", correct: false }
+        ]
+      },
+      {
+        q: "ما اسم الصائغ الأصلي الذي صنع البيضتين المذكورتين في تفاصيل الفيلم؟",
+        options: [
+          { text: "فرانز سكوروبا", correct: true },
+          { text: "كارل غوستاف", correct: false },
+          { text: "إيفان ديمتري", correct: false },
+          { text: "بافيل ألكسندر", correct: false }
+        ]
+      }
+    ];
+
+    // App State
+    let gameState = {
+      name: "",
+      currentIndex: 0,
+      lives: 5,
+      timeLeft: 14,
+      isCompleted: false,
+      isGameOver: false
+    };
+
+    let timerInterval = null;
+    let shuffleInterval = null;
+    let currentShuffledOptions = [];
+
+    // DOM Elements
+    const loginScreen = document.getElementById('loginScreen');
+    const gameScreen = document.getElementById('gameScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const fullNameInput = document.getElementById('fullName');
+    const startBtn = document.getElementById('startBtn');
+    const devExitBtn = document.getElementById('devExitBtn');
+    const devSignature = document.getElementById('devSignature');
+
+    const playerNameDisplay = document.getElementById('playerNameDisplay');
+    const questionProgress = document.getElementById('questionProgress');
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const illusionOverlay = document.getElementById('illusionOverlay');
+
+    // Load saved state on boot
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('wizard_quiz_state');
+      if (saved) {
+        try {
+          gameState = JSON.parse(saved);
+          if (gameState.name) {
+            renderScreen();
+            return;
+          }
+        } catch(e) {
+          localStorage.removeItem('wizard_quiz_state');
+        }
+      }
+      showScreen('login');
+    });
+
+    function saveState() {
+      localStorage.setItem('wizard_quiz_state', JSON.stringify(gameState));
+    }
+
+    function showScreen(screen) {
+      loginScreen.classList.add('hidden');
+      gameScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+
+      if (screen === 'login') loginScreen.classList.remove('hidden');
+      if (screen === 'game') gameScreen.classList.remove('hidden');
+      if (screen === 'result') resultScreen.classList.remove('hidden');
+    }
+
+    // Start Quiz
+    startBtn.addEventListener('click', () => {
+      const name = fullNameInput.value.trim();
+      const nameWords = name.split(/\s+/).filter(w => w.length > 0);
+
+      if (nameWords.length < 3) {
+        alert("يرجى كتابة الاسم الثلاثي كاملاً للبدء!");
+        return;
+      }
+
+      gameState = {
+        name: name,
+        currentIndex: 0,
+        lives: 5,
+        timeLeft: 14,
+        isCompleted: false,
+        isGameOver: false
+      };
+      saveState();
+      renderScreen();
+    });
+
+    function renderScreen() {
+      clearInterval(timerInterval);
+      clearInterval(shuffleInterval);
+
+      if (gameState.isGameOver) {
+        showResult(false);
+        return;
+      }
+      if (gameState.isCompleted || gameState.currentIndex >= questions.length) {
+        showResult(true);
+        return;
+      }
+
+      showScreen('game');
+      playerNameDisplay.textContent = `المتسابق: ${gameState.name}`;
+      updateLivesDisplay();
+      loadQuestion();
+    }
+
+    function updateLivesDisplay() {
+      for (let i = 1; i <= 5; i++) {
+        const egg = document.getElementById(`egg${i}`);
+        if (i > gameState.lives) {
+          egg.classList.add('broken');
+        } else {
+          egg.classList.remove('broken');
+        }
+      }
+    }
+
+    function loadQuestion() {
+      const qData = questions[gameState.currentIndex];
+
+      questionProgress.textContent = `السؤال ${gameState.currentIndex + 1} من 25`;
+      questionText.textContent = qData.q;
+
+      // Copy options for shuffling
+      currentShuffledOptions = [...qData.options];
+      shuffleArray(currentShuffledOptions);
+      renderOptionsDom();
+
+      gameState.timeLeft = 14;
+      timerDisplay.textContent = gameState.timeLeft;
+      
+      startTimers();
+    }
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    function renderOptionsDom() {
+      optionsContainer.innerHTML = '';
+      currentShuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span>${opt.text}</span><span class="badge-icon"></span>`;
+        btn.onclick = () => handleAnswer(opt);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function startTimers() {
+      clearInterval(timerInterval);
+      clearInterval(shuffleInterval);
+
+      // Main Countdown Timer (14s)
+      timerInterval = setInterval(() => {
+        gameState.timeLeft--;
+        timerDisplay.textContent = gameState.timeLeft;
+        saveState();
+
+        if (gameState.timeLeft <= 0) {
+          clearInterval(timerInterval);
+          clearInterval(shuffleInterval);
+          triggerIllusionAndNext(false); // Time out = wrong
+        }
+      }, 1000);
+
+      // Kaito Kid Illusion: Shuffle options every 2 seconds
+      shuffleInterval = setInterval(() => {
+        shuffleArray(currentShuffledOptions);
+        renderOptionsDom();
+      }, 2000);
+    }
+
+    function handleAnswer(selectedOpt) {
+      clearInterval(timerInterval);
+      clearInterval(shuffleInterval);
+
+      const buttons = optionsContainer.querySelectorAll('.option-btn');
+      buttons.forEach(b => b.style.pointerEvents = 'none');
+
+      // Find matching button to highlight
+      buttons.forEach(b => {
+        const textSpan = b.querySelector('span').textContent;
+        const matchingOpt = currentShuffledOptions.find(o => o.text === textSpan);
+        if (matchingOpt && matchingOpt.correct) {
+          b.classList.add('correct');
+          b.querySelector('.badge-icon').textContent = '✓';
+        }
+        if (textSpan === selectedOpt.text && !selectedOpt.correct) {
+          b.classList.add('wrong');
+          b.querySelector('.badge-icon').textContent = '✗';
+        }
+      });
+
+      if (selectedOpt.correct) {
+        setTimeout(() => {
+          gameState.currentIndex++;
+          saveState();
+          if (gameState.currentIndex >= questions.length) {
+            gameState.isCompleted = true;
+            saveState();
+            showResult(true);
+          } else {
+            renderScreen();
+          }
+        }, 1200);
+      } else {
+        setTimeout(() => {
+          triggerIllusionAndNext(true);
+        }, 1000);
+      }
+    }
+
+    function triggerIllusionAndNext(isWrong) {
+      illusionOverlay.classList.add('active');
+
+      setTimeout(() => {
+        illusionOverlay.classList.remove('active');
+        gameState.lives--;
+        
+        if (gameState.lives <= 0) {
+          gameState.isGameOver = true;
+          saveState();
+          showResult(false);
+        } else {
+          gameState.currentIndex++;
+          saveState();
+          if (gameState.currentIndex >= questions.length) {
+            gameState.isCompleted = true;
+            saveState();
+            showResult(true);
+          } else {
+            renderScreen();
+          }
+        }
+      }, 600);
+    }
+
+    function showResult(isWin) {
+      clearInterval(timerInterval);
+      clearInterval(shuffleInterval);
+      showScreen('result');
+
+      const resultIcon = document.getElementById('resultIcon');
+      const resultTitle = document.getElementById('resultTitle');
+      const resultDesc = document.getElementById('resultDesc');
+      const finalUserTag = document.getElementById('finalUserTag');
+
+      finalUserTag.textContent = `المتسابق: ${gameState.name}`;
+
+      if (isWin) {
+        resultIcon.textContent = "👑";
+        resultTitle.textContent = "تهانينا! كشفت سر البيضة الإمبراطورية";
+        resultTitle.style.color = "var(--green-neon)";
+        resultDesc.textContent = "أحسنت! لقد أتممت جميع أسئلة عائلة رومانوف وتغلبْت على خدع كايتو كيد بامتياز.";
+      } else {
+        resultIcon.textContent = "💥";
+        resultTitle.textContent = "تهشمت البيضات! خسرت التحدي";
+        resultTitle.style.color = "var(--crimson-neon)";
+        resultDesc.textContent = "للأسف، استنفدت بيضاتك الـ 5 أو انتهى الوقت. لم تستطع فك لغز ساحر القرن الأخير.";
+      }
+    }
+
+    // Developer Secret Exit Mechanism
+    devExitBtn.addEventListener('click', promptDevExit);
+    devSignature.addEventListener('dblclick', promptDevExit);
+
+    function promptDevExit() {
+      const pwd = prompt("أدخل كلمة سر المطور لتصفير النتيجة والخروج:");
+      if (pwd === "1234" || pwd === "anwar") {
+        localStorage.removeItem('wizard_quiz_state');
+        alert("تم إعادة الضبط وخروج المطور بنجاح!");
+        location.reload();
+      } else if (pwd !== null) {
+        alert("كلمة السر خاطئة! الخروج متاح للمطور فقط.");
+      }
+    }
+  </script>
+</body>
+</html>
